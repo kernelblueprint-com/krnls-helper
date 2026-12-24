@@ -10,6 +10,6 @@ namespace krnls
 /// to the caller.
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Process } fails { std.sys.IoError } {
     lib.copyright.print()?
-    cmds.uname.uname()?
+    cmds.uname.uname_output()?
 }
 

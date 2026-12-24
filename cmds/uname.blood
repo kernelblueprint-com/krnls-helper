@@ -13,3 +13,20 @@ fails { std.sys.IoError }
 
     0
 }
+
+
+pub fn uname_output() -> u8
+needs { std.sys.Stdio, std.sys.Process }
+fails { std.sys.IoError }
+{
+	 
+    let args = std.Vec.new<str>()
+    std.Vec.push(mut args, "-a")
+    
+    let result = lib.sys_handler.exec_to_file("uname", move args, "out.txt")?
+    
+    
+    0
+
+}
+

@@ -31,3 +31,25 @@ fails { std.sys.IoError }
 
     run(cmd, 0)?
 }
+
+pub fn exec_to_file(
+    move program: str,
+    move args: std.Vec<str>,
+    move path: str
+) -> std.sys.BytesOutput
+needs { std.sys.Process }
+fails { std.sys.IoError }
+{
+    let cmd = std.sys.Command {
+        program: program,
+        args: args,
+        cwd: "",
+        env: .None,
+        stdout: .File { path: path, append: false },
+        stderr: .Capture,
+        timeout_ns: 0,
+        raw_win_args: .None
+    }
+
+    std.sys.run_bytes(cmd, 0)?
+}
