@@ -8,8 +8,16 @@ namespace krnls
 /// You'll also need the `?` at the end of the function
 /// call. The operator propagates the error from lib.copyright.print()
 /// to the caller.
-pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Process } fails { std.sys.IoError } {
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Process, std.sys.Fs } fails { std.sys.IoError } {
+    
+    lib.fs.mkdir_all("data/stored")?
+
+    std.sys.Stdio.write_out(
+        std.bytes.of_str("Directories created!\n")
+    )?
+
     lib.copyright.print()?
+
     cmds.uname.uname_output()?
 }
 

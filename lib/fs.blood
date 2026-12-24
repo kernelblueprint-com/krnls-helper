@@ -1,0 +1,17 @@
+namespace lib.fs
+
+pub fn mkd(path: str) -> ()
+needs { std.sys.Fs }
+fails { std.sys.IoError }
+{
+    std.sys.Fs.create_dir(path)?
+}
+
+/// mkd_all() is the same as
+/// `mkdir -p` on Linux.
+pub fn mkd_all(path: str) -> ()
+needs { std.sys.Fs }
+fails { std.sys.IoError }
+{
+    std.sys.Fs.make_dir_all(path)?
+}

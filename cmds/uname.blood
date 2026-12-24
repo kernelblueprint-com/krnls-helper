@@ -15,6 +15,9 @@ fails { std.sys.IoError }
 }
 
 
+
+/// Output the uname_ cmds output to a file,
+/// in this case called "out.txt".
 pub fn uname_output() -> u8
 needs { std.sys.Stdio, std.sys.Process }
 fails { std.sys.IoError }
