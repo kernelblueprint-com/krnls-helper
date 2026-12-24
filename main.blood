@@ -2,21 +2,12 @@
 namespace krnls
 
 
-/// Function that displays our
-/// main copyright.
-pub fn copyright() -> str {
-    "Copyright (C) 2026 Allexander Bergmans\n"
-}
-
 /// Main function that is executed on `blood run`.
-pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
-    /// Actually use the copyright() function,
-    /// and output it using std.sys.Stdio.
-    std.sys.Stdio.write_out(copyright())?
+/// If you do not pass `u8 needs` you'll get an error.
+/// You'll also need the `?` at the end of the function
+/// call. The operator propagates the error from lib.copyright.print()
+/// to the caller.
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    lib.copyright.print()?
 }
 
-
-/// Test case for function copyright().
-test "copyrights" {
-    assert copyright() == "Copyright test-active\n"
-}

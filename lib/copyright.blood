@@ -1,0 +1,7 @@
+namespace lib.copyright
+
+pub fn print() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let notice = "Copyright (c) 2026 Allexander Bergmans. All rights reserved.\n"
+    std.sys.Stdio.write_out(std.bytes.of_str(notice))?
+    0
+}
