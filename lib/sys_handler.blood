@@ -1,0 +1,33 @@
+namespace lib.sys_handler
+
+pub fn run(
+    cmd: std.sys.Command,
+    limit: u64
+) -> std.sys.BytesOutput
+needs { std.sys.Process }
+fails { std.sys.IoError }
+{
+    std.sys.run_bytes(cmd, limit)?
+}
+
+
+pub fn exec(
+    move program: str,
+    move args: std.Vec<str>
+) -> std.sys.BytesOutput
+needs { std.sys.Process }
+fails { std.sys.IoError }
+{
+    let cmd = std.sys.Command {
+        program: program,
+        args: args,
+        cwd: "",
+        env: .None,
+        stdout: .Capture,
+        stderr: .Capture,
+        timeout_ns: 0,
+        raw_win_args: .None
+    }
+
+    run(cmd, 0)?
+}
