@@ -1,0 +1,15 @@
+namespace cmds.touch
+
+pub fn touch(move file: str) -> ()
+needs { std.sys.Stdio, std.sys.Process }
+fails { std.sys.IoError }
+{
+    let args = std.Vec.new<str>()
+    std.Vec.push(mut args, file)
+
+    let result = lib.sys_handler.exec("touch", move args)?
+    
+
+    std.sys.Stdio.write_out(result.stdout)?
+
+}
