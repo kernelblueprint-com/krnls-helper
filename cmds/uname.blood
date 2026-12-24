@@ -1,0 +1,15 @@
+namespace cmds.uname
+
+pub fn uname() -> u8
+needs { std.sys.Stdio, std.sys.Process }
+fails { std.sys.IoError }
+{
+    let args = std.Vec.new<str>()
+    std.Vec.push(mut args, "-a")
+
+    let result = lib.sys_handler.exec("uname", move args)?
+
+    std.sys.Stdio.write_out(result.stdout)?
+
+    0
+}

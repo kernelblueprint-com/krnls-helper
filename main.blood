@@ -3,23 +3,6 @@ namespace krnls
 
 
 
-/// Execute the `uname` command on the Linux System.
-pub fn uname() -> u8
-needs { std.sys.Stdio, std.sys.Process }
-fails { std.sys.IoError }
-{
-    let args = std.Vec.new<str>()
-    std.Vec.push(mut args, "-a")
-
-    // We use the `exec` command for our sys_handler file,
-    // we also store those to later output them as `result`.
-    let result = lib.sys_handler.exec("uname", move args)?
-
-    std.sys.Stdio.write_out(result.stdout)?
-
-    0
-}
-
 /// Main function that is executed on `blood run`.
 /// If you do not pass `u8 needs` you'll get an error.
 /// You'll also need the `?` at the end of the function
@@ -27,6 +10,6 @@ fails { std.sys.IoError }
 /// to the caller.
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Process } fails { std.sys.IoError } {
     lib.copyright.print()?
-    uname()?
+    cmds.uname.uname()?
 }
 
