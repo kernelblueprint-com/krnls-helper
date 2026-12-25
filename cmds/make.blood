@@ -1,0 +1,31 @@
+namespace cmds.make
+
+/// Compile the blueprint system.
+pub fn compile() -> ()
+needs { std.sys.Stdio, std.sys.Process }
+fails { std.sys.IoError }
+{
+    let args = std.Vec.new<str>()
+    std.Vec.push(mut args, "-j4")
+
+    let result = lib.sys_handler.exec("make", move args)?
+    
+
+    std.sys.Stdio.write_out(result.stdout)?
+
+}
+
+/// Configure the system.
+pub fn configure() -> ()
+needs { std.sys.Stdio, std.sys.Process }
+fails { std.sys.IoError }
+{
+    //let args = std.Vec.new<str>()
+
+    //std.Vec.push(mut args, "NONE")
+
+    let result = lib.sys_handler.exec("./configure.sh")
+
+    std.sys.Stdio_write_out(result.stdout)?
+
+}
