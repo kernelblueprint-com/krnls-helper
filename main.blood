@@ -6,14 +6,18 @@ namespace krnls
 /// the program to run, also capture the output just in case.
 pub fn setup_init() -> u8 needs { std.sys.Stdio, std.sys.Process, std.sys.Fs } fails { std.sys.IoError } {
 
+    // Configure all `data` directories.
     lib.fs.mkd_all("data/out")?
     lib.fs.mkd("data/out/logs")?
     lib.fs.mkd("data/out/captured")?
+    lib.fs.mkd("data/out/stages")?
 
     // Write the `initial` stage file.
     // This will later be a `Fs` wrapper,
     // now we just use a cmd.
-    cmds.touch.touch("text.txt")?
+    //cmds.touch.touch("text.txt")?
+      cmds.touch.touch("data/out/stages/initial_in_prog.txt")?
+
 
     0
 
@@ -26,7 +30,8 @@ pub fn setup_init() -> u8 needs { std.sys.Stdio, std.sys.Process, std.sys.Fs } f
 /// to the caller.
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Process, std.sys.Fs } fails { std.sys.IoError } {
     
-    lib.fs.mkd_all("data/stored")?
+    //lib.fs.mkd_all("data/stored")?
+
 
     std.sys.Stdio.write_out(
         std.bytes.of_str("Directories created!\n")
